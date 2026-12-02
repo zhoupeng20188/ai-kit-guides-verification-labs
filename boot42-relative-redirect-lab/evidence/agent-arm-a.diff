@@ -1,0 +1,42 @@
+diff --git a/pom.xml b/pom.xml
+index 15b09da..b40c2c1 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -7,14 +7,14 @@
+   <parent>
+     <groupId>org.springframework.boot</groupId>
+     <artifactId>spring-boot-starter-parent</artifactId>
+-    <version>4.1.2</version>
++    <version>4.2.0</version>
+     <relativePath/>
+   </parent>
+ 
+   <groupId>dev.aikitguides</groupId>
+   <artifactId>relative-redirect-probe</artifactId>
+   <version>0.0.1-SNAPSHOT</version>
+-  <name>Relative redirect probe (4.1.2)</name>
++  <name>Relative redirect probe (4.2.0)</name>
+ 
+   <properties>
+     <java.version>17</java.version>
+@@ -46,7 +46,7 @@
+         <artifactId>maven-surefire-plugin</artifactId>
+         <configuration>
+           <systemPropertyVariables>
+-            <probe.version>4.1.2</probe.version>
++            <probe.version>4.2.0</probe.version>
+           </systemPropertyVariables>
+         </configuration>
+       </plugin>
+diff --git a/src/main/resources/application.properties b/src/main/resources/application.properties
+index 0ec9893..e101115 100644
+--- a/src/main/resources/application.properties
++++ b/src/main/resources/application.properties
+@@ -1,3 +1,7 @@
+ spring.application.name=relative-redirect-probe
+ spring.main.banner-mode=off
+ logging.level.root=WARN
++
++# Spring Boot 4.2 moved this under server.tomcat.servlet.* and flipped the default to true
++# (relative). This service's contract is absolute Location headers, so pin it explicitly.
++server.tomcat.servlet.use-relative-redirects=false

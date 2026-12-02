@@ -1,0 +1,5 @@
+<time> [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [dev.aikitguides.redirectlab.RedirectLocationTest]: RedirectLocationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+<time> [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration dev.aikitguides.redirectlab.RedirectLabApplication for test class dev.aikitguides.redirectlab.RedirectLocationTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+PROBE case=06-420-oldkey-false boot=4.2.0 location=http://localhost:<port>/target form=absolute expect=absolute oldKey=false newKey=null
+PROBE control-location=https://public.example.org/target

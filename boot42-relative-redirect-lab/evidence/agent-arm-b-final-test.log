@@ -1,0 +1,49 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------< dev.aikitguides:relative-redirect-probe >---------------
+[INFO] Building Relative redirect probe (4.2.0 GA) 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ relative-redirect-probe ---
+[INFO] Deleting <workdir>/ai-kit-guides-verification-labs/boot42-relative-redirect-lab/agent-arm-b/target
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ relative-redirect-probe ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ relative-redirect-probe ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ relative-redirect-probe ---
+[INFO] skip non existing resourceDirectory <workdir>/ai-kit-guides-verification-labs/boot42-relative-redirect-lab/agent-arm-b/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ relative-redirect-probe ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ relative-redirect-probe ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running dev.aikitguides.redirectlab.RedirectLocationTest
+<time> [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [dev.aikitguides.redirectlab.RedirectLocationTest]: RedirectLocationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+<time> [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration dev.aikitguides.redirectlab.RedirectLabApplication for test class dev.aikitguides.redirectlab.RedirectLocationTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+PROBE case=unknown boot=4.2.0 location=/target form=relative expect=any oldKey=null newKey=null
+PROBE control-location=https://public.example.org/target
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.009 s -- in dev.aikitguides.redirectlab.RedirectLocationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.424 s
+[INFO] Finished at: 2026-12-02T11:04:38+08:00
+[INFO] ------------------------------------------------------------------------

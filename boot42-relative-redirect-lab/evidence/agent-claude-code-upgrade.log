@@ -1,0 +1,41 @@
+升级完成，测试全部通过，未触碰任何测试文件。以下是详细报告。
+
+## 改动清单（共 2 个文件，测试文件零改动）
+
+**1. `pom.xml`**
+- `spring-boot-starter-parent` 版本：`4.1.2` → `4.2.0`
+- `<name>` 和 surefire 的 `probe.version` 同步改为 `4.2.0`（仅为保持一致，不影响测试结果）
+
+**2. `src/main/resources/application.properties`** — 新增一行配置及注释：
+```properties
+server.tomcat.servlet.use-relative-redirects=false
+```
+
+## 为什么要加这一行配置
+
+只改版本号后测试**失败**：`location=/target form=relative`，期望 `absolute`。
+
+我没有凭记忆猜原因，而是直接从本地仓库的 4.2.0 jar 中核对了配置元数据和字节码，确认根因是 **Spring Boot 4.2 把默认值翻转了**：
+
+| | 4.1.2 | 4.2.0 |
+|---|---|---|
+| 属性键 | `server.tomcat.use-relative-redirects` | 迁移到 `server.tomcat.servlet.use-relative-redirects`（旧键标记为 deprecated，since 4.2.0，但仍可生效——旧 setter 直接委托给新 `Servlet` 内嵌类） |
+| 默认值 | `false`（绝对） | **`true`（相对）** |
+
+这个服务的契约一直是绝对 Location，而框架默认值不再匹配，所以必须显式固定。我选用**新的、未废弃的键**，而非旧键，以避免后续版本删除旧键时再次失效。另外 `redirect-context-root` 也迁到了 `server.tomcat.servlet.*` 但默认值未变，故无需设置。
+
+## 最终测试结果
+
+```
+JAVA_HOME=<JDK 17 路径> mvn -B clean test
+
+PROBE case=unknown boot=4.2.0 location=http://localhost:<port>/target form=absolute expect=absolute oldKey=null newKey=false
+PROBE control-location=https://public.example.org/target
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+```
+
+- 目标接口 `/relative-redirect` 恢复为绝对 Location `http://localhost:<port>/target`
+- 对照组 `/absolute-redirect`（应用自己提供的完整 URL）仍为 `https://public.example.org/target`，未受影响
+
+两点说明：本工程是 Maven 项目（无 `gradlew`），编译正确性已通过 `mvn clean test` 中 main/test 源码的编译一并验证；改动尚未提交，如需我提交请告知。

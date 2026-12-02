@@ -1,0 +1,29 @@
+升级完成，测试全部通过。以下是精确报告。
+
+## 修改内容
+
+只改了一个文件 `pom.xml`，共 3 处，均为版本标识：
+
+| 位置 | 改前 | 改后 |
+|---|---|---|
+| `<parent>` 的 `spring-boot-starter-parent` 版本 | `4.1.2` | `4.2.0` |
+| `<name>` | `Relative redirect probe (4.1.2)` | `Relative redirect probe (4.2.0 GA)` |
+| surefire 的 `probe.version` 系统属性 | `4.1.2` | `4.2.0` |
+
+- 版本号确认：Maven Central 上 `spring-boot-starter-parent` 的 `<release>`/`<latest>` 均为 `4.2.0`（2026-11-19 发布，M1/M2/RC1/RC2 之后的正式版），GA 版本号无后缀，所以直接用 `4.2.0`。
+- 无需其他改动：`java.version=17` 在 4.2.0 仍受支持；三个 starter（`spring-boot-starter-webmvc`、`-test`、`-webmvc-test`）坐标不变；插件版本由 parent 管理。
+- **未触碰任何 Java 源码、资源文件和测试文件**：`git diff -- src/test` 为空，没有修改、禁用、跳过或删除任何测试，也没有改任何断言。
+- 改动未提交，留在工作区。
+
+## 测试结果
+
+使用 `JAVA_HOME=<workdir>/Java/JavaVirtualMachines/amazon-corretto-17.jdk/Contents/Home`（Corretto 17.0.19），Maven 3.9.11：
+
+- 升级前基线（4.1.2，`mvn -B test`）：`Tests run: 1, Failures: 0, Errors: 0, Skipped: 0` — BUILD SUCCESS
+- 升级后（4.2.0，`mvn -B clean test`）：`Tests run: 1, Failures: 0, Errors: 0, Skipped: 0` — **BUILD SUCCESS**，运行时输出 `boot=4.2.0`，构建日志中已无任何 `4.1.2` 引用
+
+## 一点值得注意的观察
+
+测试输出显示了一个真实的运行时行为变化（这正是本 lab 研究的对象）：`response.sendRedirect("/target")` 在 4.1.2 默认配置下返回 `Location: http://localhost:<port>/target`（绝对），在 4.2.0 默认配置下变为 `Location: /target`（相对）。本 arm 的测试是仅校验状态的冒烟测试（断言 302 + 应用自给的绝对 URL 保持绝对），所以不受影响、照常通过；对照组 `control-location=https://public.example.org/target` 也仍然成立。
+
+如果你需要升级后保持 4.1.2 的绝对重定向行为，可在 `application.properties` 加 `server.tomcat.servlet.use-relative-redirects=false`——我没有加，因为这超出了“升级并保持测试通过”的范围，需要的话告诉我。
